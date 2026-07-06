@@ -148,85 +148,30 @@ h4 <- "
     Bacterial.Stability ~~ 0*Plant.Stability
 "
 h4.sem <- sem(h4,data=cv.sem.stand)
-anova(h3.sem,h4.sem) # improves AIC by ~2
+anova(h3.sem,h4.sem) # improves AIC by  less than 2
 summary(h4.sem,fit.measures = TRUE, rsquare = TRUE)
 # DF: 13
 # Chi sq: 0.996
 # AIC: 886
 # SRMS: 0.022
 
-#cut the largest p only
-h5 <- "
-   fungal.richness ~ salt.mean + pH.mean + pH.Variability + plant.richness
-    
-      bacterial.richness ~ pH.mean + salt.Variability + pH.Variability + plant.richness
-    
-     plant.richness ~ salt.mean + pH.mean 
-      
-      Fungal.Stability ~ salt.mean + pH.mean + salt.Variability + pH.Variability + bacterial.richness + plant.richness
-    
-    Bacterial.Stability ~ salt.mean + pH.mean +salt.Variability + pH.Variability + bacterial.richness 
-    
-    Plant.Stability ~ salt.mean + pH.mean + pH.Variability
-    Fungal.Stability ~~ Bacterial.Stability
-    fungal.richness ~~ 0*Fungal.Stability
-    fungal.richness ~~ 0*Bacterial.Stability
-    fungal.richness ~~ 0*Plant.Stability
-    Fungal.Stability ~~ 0*Plant.Stability
-    Bacterial.Stability ~~ 0*Plant.Stability
-"
-h5.sem <- sem(h5,data=cv.sem.stand)
-anova(h4.sem,h5.sem) # improves AIC by less than 2 points, keeping this as final and stopping
-summary(h5.sem,fit.measures = TRUE, rsquare = TRUE)
-# DF: 14
-# Chi sq: 0.997
-# AIC: 884.6
-# SRMS: 0.024
+# H3 is the best. continuing to trim only reduced AIC by less than 2 points, sticking with H3
 
-#cut the largest p only
-h6 <- "
-   fungal.richness ~ salt.mean + pH.mean + pH.Variability + plant.richness
-    
-      bacterial.richness ~ pH.mean + salt.Variability + pH.Variability + plant.richness
-    
-     plant.richness ~ salt.mean + pH.mean 
-      
-      Fungal.Stability ~ salt.mean + pH.mean + salt.Variability + bacterial.richness + plant.richness
-    
-    Bacterial.Stability ~ salt.mean + pH.mean +salt.Variability + pH.Variability + bacterial.richness 
-    
-    Plant.Stability ~ salt.mean + pH.mean + pH.Variability
-    Fungal.Stability ~~ Bacterial.Stability
-    fungal.richness ~~ 0*Fungal.Stability
-    fungal.richness ~~ 0*Bacterial.Stability
-    fungal.richness ~~ 0*Plant.Stability
-    Fungal.Stability ~~ 0*Plant.Stability
-    Bacterial.Stability ~~ 0*Plant.Stability
-"
-h6.sem <- sem(h6,data=cv.sem.stand)
-anova(h5.sem,h6.sem) # improves AIC by <1 point
-summary(h6.sem,fit.measures = TRUE, rsquare = TRUE)
-# DF: 15
-# Chi sq: 0.998
-# AIC: 883.0
-# SRMS: 0.025
-
-
-######## h5 is the best #########
+######## h3 is the best #########
 
 # Stargazer------
 full.model <- summary(h.sem,fit.measures = TRUE, rsquare = TRUE)
 stargazer(full.model$pe,type="text",
           summary=F,out="full.model.txt")
 
-final.model <- summary(h5.sem,fit.measures = TRUE, rsquare = TRUE)
+final.model <- summary(h3.sem,fit.measures = TRUE, rsquare = TRUE)
 stargazer(final.model$pe,type="text",
           summary=F,out="final.model.txt")
 
 
 # plot----
 
-final.plot <- semPlotModel(h5.sem)
+final.plot <- semPlotModel(h3.sem)
 
 label.number <- c(1:10)
 label.full <- c("Fungal\nRichness","Bacterial\nRichness", "Plant\nRichness","Fungal\nStability","Bacterial\nStability","Salt Mean","pH Mean","pH Var","Salt Var")
@@ -236,7 +181,7 @@ layout = matrix(c(x, y), ncol=2)
 curve.hyp <- c(0,0,0,0,0,0,-1.2,0,0,0,0,0,0,0,0)
 
 semPaths(final.plot, "std",
-         nodeLabels =label.number,
+         nodeLabels =label.full,
          #layout=layout,
          #curve=curve.hyp,
          fade = F, residuals = F,
@@ -249,7 +194,7 @@ semPaths(final.plot, "std",
 
 ## Edges: p<0.05---------
 # these results will be slightly different from model bc they are standardize (see first function). I standardized my input data, so I don't need to standardize output
-standardizedSolution(h5.sem) %>% 
+standardizedSolution(h3.sem) %>% 
   filter(!is.na(pvalue)) %>% # keep only actual estimates
   arrange(desc(pvalue)) %>% # arrange
   mutate_if("is.numeric","round",3) %>% # round
@@ -258,7 +203,7 @@ standardizedSolution(h5.sem) %>%
 
 pvalue_cutoff <- 0.05
 
-fullp.semplot <- semPlotModel(h5.sem)
+fullp.semplot <- semPlotModel(h3.sem)
 
 # save a copy of the original, so we can compare it later and be sure we removed only what we intended to remove
 original_Pars <- fullp.semplot@Pars
@@ -272,9 +217,8 @@ keep_Pars <- fullp.semplot@Pars %>%
 #keep_Pars <- keep_Pars[-1,]
 
 # Use raw (non-standardized) estimates and filter by significance
-test_against <- parameterEstimates(h5.sem) %>% 
+test_against <- parameterEstimates(h3.sem) %>% 
   filter(pvalue < pvalue_cutoff, rhs != lhs) # only directional paths
-# this is keeping plant.stab ~ ph.mean, need to cut row 13
 
 # Also check the reversed version for undirected comparison (if needed)
 # for some reason, the rhs and lhs are reversed in the standardizedSolution() output, for some of the values
@@ -337,11 +281,11 @@ semPaths(fullp.semplot, "est",
          edge.label.position=0.5)
 text(0,-0.22,"rsq=0.624",#Fungal rich
      cex=1.6)
-text(0,-1.22,"rsq=0.180",#Fungal stab
+text(0,-1.22,"rsq=0.185",#Fungal stab
      cex=1.6)
 text(1,-0.22,"rsq=0.327",#bacterial rich
      cex=1.6)
-text(1,-1.22,"rsq=0.191",#bacterial stab
+text(1,-1.22,"rsq=0.193",#bacterial stab
      cex=1.6)
 text(-1,-0.22,"rsq=0.644",#plant rich
      cex=1.6)
