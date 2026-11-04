@@ -8,9 +8,7 @@ library(stargazer)
 library(semPlot)
 
 # Approach-----
-# setting all cov to 0 in the first model that I don't want to pop up later
-# but if you cut all non sig variabels off the bat (after 1st full model), you end up with a SRMR that's bad (0.091)
-# 1 step: cuting variables iwth biggest p values and any covariance that pops up
+# cutting variables wiht biggest p values and any covariance that pops up
 
 # Prep----
 # full.cv was made in the data prep file
@@ -44,7 +42,6 @@ write.csv(cv.sem.stand,"data/sem.stand.csv")
 # Check normality
 hist(cv.sem.stand) # good
 
-
 # model selection-------
 h <- "
    fungal.richness ~ salt.mean + pH.mean + salt.Variability + pH.Variability + plant.richness
@@ -70,14 +67,19 @@ full.model <- summary(h.sem,fit.measures = TRUE, rsquare = TRUE)
 # AIC: 906.7
 # SRMS: 0.015
 
-#cutting the largest p value from each regression
+#cutting the largest p value from each regression:
+## fun rich ~ salt var
+## bac rich ~ salt mean
+## plant rich ~ salt var
+## fun stab ~ fun rich
+## bac stab ~ plant rich
+## plant stab ~ salt var
 h2 <- "
    fungal.richness ~ salt.mean + pH.mean + pH.Variability + plant.richness
     
       bacterial.richness ~ pH.mean + salt.Variability + pH.Variability + plant.richness
     
      plant.richness ~ salt.mean + pH.mean + pH.Variability 
-      
       Fungal.Stability ~ salt.mean + pH.mean + salt.Variability + pH.Variability + bacterial.richness + plant.richness + Plant.Stability
     
     Bacterial.Stability ~ salt.mean + pH.mean +salt.Variability + pH.Variability + bacterial.richness + fungal.richness + Plant.Stability 
@@ -100,6 +102,10 @@ summary(h2.sem,fit.measures = TRUE, rsquare = TRUE)
 # SRMS: 0.017
 
 # cutting the 3 largest
+## plant rich ~ ph var
+## bac stab ~ fun rich
+## plant stab ~ plant rich
+
 h3 <- "
    fungal.richness ~ salt.mean + pH.mean + pH.Variability + plant.richness
     
@@ -112,6 +118,7 @@ h3 <- "
     Bacterial.Stability ~ salt.mean + pH.mean +salt.Variability + pH.Variability + bacterial.richness + Plant.Stability 
     
     Plant.Stability ~ salt.mean + pH.mean + pH.Variability
+    
     Fungal.Stability ~~ Bacterial.Stability
     fungal.richness ~~ 0*Fungal.Stability
     fungal.richness ~~ 0*Bacterial.Stability
@@ -128,6 +135,8 @@ summary(h3.sem,fit.measures = TRUE, rsquare = TRUE)
 # SRMS: 0.019
 
 #cut the largest p only
+## bac stab ~ plant stab
+
 h4 <- "
    fungal.richness ~ salt.mean + pH.mean + pH.Variability + plant.richness
     
@@ -140,6 +149,7 @@ h4 <- "
     Bacterial.Stability ~ salt.mean + pH.mean +salt.Variability + pH.Variability + bacterial.richness 
     
     Plant.Stability ~ salt.mean + pH.mean + pH.Variability
+    
     Fungal.Stability ~~ Bacterial.Stability
     fungal.richness ~~ 0*Fungal.Stability
     fungal.richness ~~ 0*Bacterial.Stability
@@ -168,8 +178,7 @@ final.model <- summary(h3.sem,fit.measures = TRUE, rsquare = TRUE)
 stargazer(final.model$pe,type="text",
           summary=F,out="final.model.txt")
 
-
-# plot----
+# Plot----
 
 final.plot <- semPlotModel(h3.sem)
 
@@ -194,6 +203,7 @@ semPaths(final.plot, "std",
 
 ## Edges: p<0.05---------
 # these results will be slightly different from model bc they are standardize (see first function). I standardized my input data, so I don't need to standardize output
+
 standardizedSolution(h3.sem) %>% 
   filter(!is.na(pvalue)) %>% # keep only actual estimates
   arrange(desc(pvalue)) %>% # arrange
@@ -242,7 +252,6 @@ fullp.semplot@Pars <- keep_Pars %>% bind_rows(checked_Pars)
 anti_join(original_Pars,fullp.semplot@Pars)
 # now it's correct
 
-
 ### Plot-----
 label.number <- c(1:10)
 label.hyp <- c("Fungal\nRichness","Bacterial\nRichness", "Plant\nRichness","Fungal\nStability","Bacterial\nStability","Plant\nStability","Salt Mean","pH Mean","pH Var","Salt Var")
@@ -262,7 +271,9 @@ semPaths(fullp.semplot, "est", #plot unstandardized edge bc I standardized the i
          edge.label.cex = 1.2,
          exoCov = F,
          mar = c(2.5,2.5,2.5,2.5),  # default is 3
-         edge.label.position=0.5)
+         edge.label.position=0.5,
+         posCol = "#3B70A1",
+         negCol = "#C87533")
 
 png(file = "Figures/SEM/final_sem.png",
     width = 1500, height = 1000,
@@ -278,7 +289,9 @@ semPaths(fullp.semplot, "est",
          edge.label.cex = 1.1,
          exoCov = F,
          mar=c(3,2,2.5,2),
-         edge.label.position=0.5)
+         edge.label.position=0.5,
+         posCol = "#3B70A1",
+         negCol = "#C87533")
 text(0,-0.22,"rsq=0.624",#Fungal rich
      cex=1.6)
 text(0,-1.22,"rsq=0.185",#Fungal stab
@@ -312,7 +325,6 @@ semPaths(fullplot,
          label.prop=0.6, 
          exoCov = F)
 dev.off()
-
 
 # Graphical Hyp------
 graph.hyp <- semPlotModel(h.sem)

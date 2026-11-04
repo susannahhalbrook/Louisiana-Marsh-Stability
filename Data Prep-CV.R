@@ -12,12 +12,9 @@ library(plotrix)
 library(nlme)
 library(stargazer)
 
-#DFs----
-# Using rarified data, with singletons, from phyloseq 
-otu.bac.relabun
-otu.fun.relabun
-
-##Salt-----
+# Abiotic Variables--------
+##Salt Mean-----
+# use metadata file from any df
 salt.means <- group_by(fun.rare.meta,Sample) %>% 
   summarise(mean=mean(Salinity), 
             se=std.error(Salinity),sd=sd(Salinity))
@@ -25,13 +22,13 @@ salt.means <- group_by(fun.rare.meta,Sample) %>%
 write.csv(salt.means,"salt.means.csv")
 salt.means <- read.csv("data/CV/salt/salt.means.csv")
 
-###Salt CV-----
+##Salt CV-----
 salt.means$CV <- salt.means$mean/salt.means$sd
 salt.means$Variability <- salt.means$sd/salt.means$mean
 salt.means <- salt.means[,c(1:4,9,10,5:8)]
 salt.means$Transect <- factor(salt.means$Transect,levels=c("Native","Transition","Phragmites"))
 
-##pH Data--------
+##pH Mean--------
 #meta data from its6 dataframe
 pH.means <- as.data.frame(na.omit(fun.rare.meta[,c(1,2,3,8)]))
 pH.means <- group_by(pH.means,Sample)%>%
@@ -40,14 +37,17 @@ pH.means <- group_by(pH.means,Sample)%>%
 write.csv(pH.means,"pH.means.csv")
 pH.means <- read.csv("data/CV/salt/pH.means.csv")
 
-###PH CV-----
+##PH CV-----
 pH.means$pH.CV <- pH.means$pH.mean/pH.means$pH.sd
 pH.means$pH.Variability <- pH.means$pH.sd/pH.means$pH.mean
 pH.means <- pH.means[,c(1:4,9,10,5:8)]
 pH.means$Transect <- factor(pH.means$Transect,levels=c("Native","Transition","Phragmites"))
 
-#Fungal Bray Curtis Diss---------
-#Rel abund, not rarefied
+#Fungal Data---------
+# need to calculate bray curtis dissimilarity
+# Using Rel abund, not rarefied: otu.fun.relabun
+
+# subset by site
 fun.rare.pr <- subset.data.frame(otu.fun.relabun,otu.fun.relabun$SiteCode=="PR")
 fun.rare.pr.otu <- fun.rare.pr[,-c(1:15)]
 
@@ -58,6 +58,7 @@ fun.rare.bp <- subset.data.frame(otu.fun.relabun,otu.fun.relabun$SiteCode=="BP")
 fun.rare.bp.otu <- fun.rare.bp[,-c(1:15)]
 
 ##Vegdist-----
+# create bray curtis dissimilarity matrix per site to then find dissimilarity of each plot over time
 braydiss.pr <- vegdist(fun.rare.pr.otu,method="bray")
 braydiss.bb <- vegdist(fun.rare.bb.otu,method="bray")
 braydiss.bp <- vegdist(fun.rare.bp.otu,method="bray")
@@ -77,35 +78,41 @@ write.csv(braydiss.bp,"braydiss.bp.csv")
 ## Fungal  Diss df----
 #I organized the matrices to compared each plot bw one year and the next (year labels on df refer to second year in comparison, ex- 2017-2018: "2018"). 
 
+# get dissimilarity values per plot over time by hand in excel
+# merge data per site into 1 df 
 # How you copy diagonally in excel for a matrix: 
 # =INDEX(C4:W4,,ROWS($4:4))
 ##### In this case, the data I am pulling from starts starts in column C, row 4 and goes through column W
+
+# final excel file
 fungi.bray.diss <- read.csv("data/CV/fungi/fungi.bray.diss.csv")
 
-#Fungi CV-------
+##Fungi Dissimilarity-------
 fungi.bray.diss$Sample_Year <- str_c(fungi.bray.diss$Sample,'_',fungi.bray.diss$Year)
 fungi.bray.diss <- fungi.bray.diss[,c(7,1:6)]
+
 fungi.bray.means <- group_by(fungi.bray.diss,Sample) %>%
-  summarise(mean=mean(BrayDiss),se=std.error(BrayDiss),sd=sd(BrayDiss))
+  summarise(mean=mean(BrayDiss),
+            se=std.error(BrayDiss),
+            sd=sd(BrayDiss))
 
 #add meta data by hand
 write.csv(fungi.bray.means,"data/CV/fungi.bray.means.csv")
 fungi.bray.means <- read.csv("data/CV/fungi/fungi.bray.means.csv")
 
-# ##CV-----
-# fungi.bray.means$CV <- fungi.bray.means$mean/fungi.bray.means$sd
-# fungi.bray.means$Variability <- fungi.bray.means$sd/fungi.bray.means$mean
-# fungi.bray.means <- fungi.bray.means[,c(1,5,6,7,2,3,4,8,9)]
-# fungi.bray.means$Transect <- factor(fungi.bray.means$Transect,levels=c("Native","Transition","Phragmites"))
+## Calculate CV-----
+fungi.bray.means$CV <- fungi.bray.means$mean/fungi.bray.means$sd
+fungi.bray.means$Variability <- fungi.bray.means$sd/fungi.bray.means$mean
+fungi.bray.means <- fungi.bray.means[,c(1,5,6,7,2,3,4,8,9)]
 
-#Plant CV-----
-##Subset by site----
+#Plant Data-----
 plant.otu <- read.csv("data/CV/veg/plantotu.csv")
 colnames(plant.otu)[4] <- "Sample"
 plant.otu$Sample_Year <- str_c(plant.otu$Sample,'_',plant.otu$Year)
 plant.otu <- plant.otu[,c(4,1,70,2,3,5:68)] #remove Richness column
 rownames(plant.otu) <- plant.otu$Sample_Year
 
+##Subset by site
 plantabun.pr <- subset.data.frame(plant.otu,plant.otu$Site=="Pearl River")
 write.csv(plantabun.pr,"data/plant.otu.pr.csv")
 plant.pr <- plant.pr[,-c(1:5)]
@@ -138,24 +145,29 @@ write.csv(plant.bp,"plant.bp.csv")
 ## Plant Diss DF-----
 plant.diss <- read.csv("data/CV/Veg/plantdiss.csv")
 
-##Plant CV-------
+##Plant Dissimialarity means-------
 plant.diss$Sample_Year <- str_c(plant.diss$Sample,'_',plant.diss$Year)
 plant.diss <- plant.diss[,c(7,1:6)]
+
 plant.diss.means <- group_by(plant.diss,Sample) %>%
-  summarise(mean=mean(BrayDiss),se=std.error(BrayDiss),sd=sd(BrayDiss))
+  summarise(mean=mean(BrayDiss),
+            se=std.error(BrayDiss),
+            sd=sd(BrayDiss))
 
 #add meta data by hand
 write.csv(plant.diss.means,"data/CV/plant.diss.means.csv")
 plant.diss.means <- read.csv("data/CV/Veg/plant.diss.means.csv")
 
-# ##Add CV-----
-# plant.diss.means$CV <- plant.diss.means$mean/plant.diss.means$sd
-# plant.diss.means$Variability <- plant.diss.means$sd/plant.diss.means$mean
-# plant.diss.means <- plant.diss.means[,c(1,5,6,7,2,3,4,8,9)]
+##Caclulate CV-----
+plant.diss.means$CV <- plant.diss.means$mean/plant.diss.means$sd
+plant.diss.means$Variability <- plant.diss.means$sd/plant.diss.means$mean
+plant.diss.means <- plant.diss.means[,c(1,5,6,7,2,3,4,8,9)]
 # plant.diss.means$Transect <- factor(plant.diss.means$Transect,levels=c("Native","Transition","Phragmites"))
 
-#Bacterial Bray Curtis Diss---------
+#Bacterial Date---------
 #Rel abund, not rarefied
+
+#subset by site
 bac_pr <- subset.data.frame(otu.bac.relabun,otu.bac.relabun$SiteCode=="PR")
 bac_pr.otu <- bac_pr[,-c(1:14)]
 
@@ -182,22 +194,24 @@ bac_braydiss.bp <- as.matrix(bac_braydiss.bp)
 bac_braydiss.bp <- as.data.frame(bac_braydiss.bp)
 write.csv(bac_braydiss.bp,"bac_braydiss.bp.csv")
 
-## Bacterial Diss df----
+## Bac Diss df----
 #I organized the matrices to compared each plot bw one year and the next (year labels on df refer to second year in comparison, ex- 2017-2018: "2018"). 
 bac.bray.diss <- read.csv("data/CV/bac/bac_braydiss.csv")
 
-#Bacterial CV-------
+#Bacterial Means-------
 bac.bray.means <- group_by(bac.bray.diss,Plot) %>%
-  summarise(mean=mean(BrayDiss),se=std.error(BrayDiss),sd=sd(BrayDiss))
+  summarise(mean=mean(BrayDiss),
+            se=std.error(BrayDiss),
+            sd=sd(BrayDiss))
 
 #add meta data by hand
 write.csv(bac.bray.means,"data/CV/bac/bac.bray.means.csv")
 bac.bray.means <- read.csv("data/CV/bac/bac.bray.means.csv")
 
-# ##CV-----
-# bac.bray.means$CV <- bac.bray.means$mean/bac.bray.means$sd
-# bac.bray.means$Variability <- bac.bray.means$sd/bac.bray.means$mean
-# bac.bray.means <- bac.bray.means[,c(1,5,6,7,8,2,3,4,9,10)]
+## Calcualte CV-----
+bac.bray.means$CV <- bac.bray.means$mean/bac.bray.means$sd
+bac.bray.means$Variability <- bac.bray.means$sd/bac.bray.means$mean
+bac.bray.means <- bac.bray.means[,c(1,5,6,7,8,2,3,4,9,10)]
 # bac.bray.means$Transect <- factor(bac.bray.means$Transect,levels=c("Native","Transition","Phragmites"))
 
 #Total CV df-----
@@ -224,10 +238,10 @@ colnames(plant.diss.means)[8] <- "plant.CV"
 colnames(plant.diss.means)[9] <- "plant.Variability"
 
 colnames(fungi.bray.means)[2] <- "fungal.mean"
-# colnames(fungi.bray.means)[6] <- "fungal.se"
-# colnames(fungi.bray.means)[7] <- "fungal.sd"
-# colnames(fungi.bray.means)[8] <- "fungal.CV"
-# colnames(fungi.bray.means)[9] <- "fungal.Variability"
+colnames(fungi.bray.means)[6] <- "fungal.se"
+colnames(fungi.bray.means)[7] <- "fungal.sd"
+colnames(fungi.bray.means)[8] <- "fungal.CV"
+colnames(fungi.bray.means)[9] <- "fungal.Variability"
 
 colnames(bac.bray.means)[1] <- "Sample"
 colnames(bac.bray.means)[6] <- "bacterial.mean"
@@ -260,7 +274,7 @@ full.cv <- full.cv[,c(1,13,14,2:12)]
 rownames(full.cv) <- full.cv$Sample
 full.cv <- na.omit(full.cv)
 
-## adding stability-----
+## Add Stability-----
 full.cv$Fungal.Stability <- (1-full.cv$fungal.mean)
 full.cv$Bacterial.Stability <- (1-full.cv$bacterial.mean)
 full.cv$Plant.Stability <- (1-full.cv$plant.mean)
