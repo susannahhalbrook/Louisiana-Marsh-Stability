@@ -1,6 +1,5 @@
 ###### File Prep, CV
 
-
 #Libraries-------
 library(phyloseq)
 library(ggplot2)
@@ -12,27 +11,31 @@ library(plotrix)
 library(nlme)
 library(stargazer)
 
+# prep
+meta <- read.csv("data/meta.df.csv")
+
 # Abiotic Variables--------
 ##Salt Mean-----
-# use metadata file from any df
-salt.means <- group_by(fun.rare.meta,Sample) %>% 
+# salt data from metadata 
+salt.means <- group_by(meta,Sample) %>% 
   summarise(mean=mean(Salinity), 
             se=std.error(Salinity),sd=sd(Salinity))
-#add meta data by hand
+
+#add meta data back by hand from metadata file
 write.csv(salt.means,"salt.means.csv")
 salt.means <- read.csv("data/CV/salt/salt.means.csv")
 
 ##Salt CV-----
 salt.means$CV <- salt.means$mean/salt.means$sd
 salt.means$Variability <- salt.means$sd/salt.means$mean
-salt.means <- salt.means[,c(1:4,9,10,5:8)]
-salt.means$Transect <- factor(salt.means$Transect,levels=c("Native","Transition","Phragmites"))
+salt.means <- salt.means[,c(1:4,8,7)]
 
 ##pH Mean--------
 #meta data from its6 dataframe
-pH.means <- as.data.frame(na.omit(fun.rare.meta[,c(1,2,3,8)]))
+pH.means <- as.data.frame(na.omit(meta[,c(1,2,3,7)]))
 pH.means <- group_by(pH.means,Sample)%>%
   summarise(mean=mean(pH), se=std.error(pH),sd=sd(pH))
+
 #add meta data by hand
 write.csv(pH.means,"pH.means.csv")
 pH.means <- read.csv("data/CV/salt/pH.means.csv")
@@ -40,12 +43,13 @@ pH.means <- read.csv("data/CV/salt/pH.means.csv")
 ##PH CV-----
 pH.means$pH.CV <- pH.means$pH.mean/pH.means$pH.sd
 pH.means$pH.Variability <- pH.means$pH.sd/pH.means$pH.mean
-pH.means <- pH.means[,c(1:4,9,10,5:8)]
+pH.means <- pH.means[,c(1:4,8,7)]
 pH.means$Transect <- factor(pH.means$Transect,levels=c("Native","Transition","Phragmites"))
 
 #Fungal Data---------
 # need to calculate bray curtis dissimilarity
 # Using Rel abund, not rarefied: otu.fun.relabun
+otu.fun.relabun <- readRDS("otu.fun.relabun.RDS")
 
 # subset by site
 fun.rare.pr <- subset.data.frame(otu.fun.relabun,otu.fun.relabun$SiteCode=="PR")
@@ -85,7 +89,7 @@ write.csv(braydiss.bp,"braydiss.bp.csv")
 ##### In this case, the data I am pulling from starts starts in column C, row 4 and goes through column W
 
 # final excel file
-fungi.bray.diss <- read.csv("data/CV/fungi/fungi.bray.diss.csv")
+fungi.bray.diss <- read.csv("fungi.bray.diss.csv")
 
 ##Fungi Dissimilarity-------
 fungi.bray.diss$Sample_Year <- str_c(fungi.bray.diss$Sample,'_',fungi.bray.diss$Year)
@@ -106,7 +110,7 @@ fungi.bray.means$Variability <- fungi.bray.means$sd/fungi.bray.means$mean
 fungi.bray.means <- fungi.bray.means[,c(1,5,6,7,2,3,4,8,9)]
 
 #Plant Data-----
-plant.otu <- read.csv("data/CV/veg/plantotu.csv")
+plant.otu <- read.csv("plantotu.csv")
 colnames(plant.otu)[4] <- "Sample"
 plant.otu$Sample_Year <- str_c(plant.otu$Sample,'_',plant.otu$Year)
 plant.otu <- plant.otu[,c(4,1,70,2,3,5:68)] #remove Richness column
@@ -143,7 +147,7 @@ plant.bp <- as.data.frame(plant.bp)
 write.csv(plant.bp,"plant.bp.csv")
 
 ## Plant Diss DF-----
-plant.diss <- read.csv("data/CV/Veg/plantdiss.csv")
+plant.diss <- read.csv("plantdiss.csv")
 
 ##Plant Dissimialarity means-------
 plant.diss$Sample_Year <- str_c(plant.diss$Sample,'_',plant.diss$Year)
@@ -166,7 +170,7 @@ plant.diss.means <- plant.diss.means[,c(1,5,6,7,2,3,4,8,9)]
 
 #Bacterial Date---------
 #Rel abund, not rarefied
-
+otu.bac.relabun <- readRDS("otu.bac.relabun.RDS")
 #subset by site
 bac_pr <- subset.data.frame(otu.bac.relabun,otu.bac.relabun$SiteCode=="PR")
 bac_pr.otu <- bac_pr[,-c(1:14)]
@@ -196,7 +200,7 @@ write.csv(bac_braydiss.bp,"bac_braydiss.bp.csv")
 
 ## Bac Diss df----
 #I organized the matrices to compared each plot bw one year and the next (year labels on df refer to second year in comparison, ex- 2017-2018: "2018"). 
-bac.bray.diss <- read.csv("data/CV/bac/bac_braydiss.csv")
+bac.bray.diss <- read.csv("bac_braydiss.csv")
 
 #Bacterial Means-------
 bac.bray.means <- group_by(bac.bray.diss,Plot) %>%
@@ -216,7 +220,7 @@ bac.bray.means <- bac.bray.means[,c(1,5,6,7,8,2,3,4,9,10)]
 
 #Total CV df-----
 ## Plant richness-------
-plant.rich <- read.csv("data/PhragSurvey2017to2022.csv")
+plant.rich <- read.csv("PhragSurvey2017to2022.csv")
 plant.rich <- plant.rich[,c(2:5,78)]
 plant.rich <- subset(plant.rich,plant.rich$Site=="Pearl River"|
                        plant.rich$Site=="Big Branch"|
