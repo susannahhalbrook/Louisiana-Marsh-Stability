@@ -1,0 +1,417 @@
+﻿Sample,Year,Site,SiteCode,Transect,BrayDiss
+1,2018,Pearl River,PR,Phragmites,0.509090909
+2,2018,Pearl River,PR,Phragmites,0.348837209
+3,2018,Pearl River,PR,Phragmites,0.142857143
+4,2018,Pearl River,PR,Phragmites,0.290322581
+5,2018,Pearl River,PR,Phragmites,0.413793103
+6,2018,Pearl River,PR,Phragmites,0.570200573
+7,2018,Pearl River,PR,Phragmites,0.944250871
+8,2018,Pearl River,PR,Transition,0.320754717
+9,2018,Pearl River,PR,Transition,0.169572108
+10,2018,Pearl River,PR,Transition,0.510328998
+11,2018,Pearl River,PR,Transition,0.536956522
+12,2018,Pearl River,PR,Transition,0.568807339
+13,2018,Pearl River,PR,Transition,0.518151815
+14,2018,Pearl River,PR,Transition,0.865934066
+15,2018,Pearl River,PR,Native,0.551240561
+16,2018,Pearl River,PR,Native,0.154929577
+17,2018,Pearl River,PR,Native,0.395683453
+18,2018,Pearl River,PR,Native,0.420765027
+19,2018,Pearl River,PR,Native,0.372262774
+20,2018,Pearl River,PR,Native,0.982949702
+21,2018,Pearl River,PR,Native,0.372197309
+1,2019,Pearl River,PR,Phragmites,0.926829268
+2,2019,Pearl River,PR,Phragmites,0.979591837
+3,2019,Pearl River,PR,Phragmites,1
+4,2019,Pearl River,PR,Phragmites,0.928020566
+5,2019,Pearl River,PR,Phragmites,0.970649895
+6,2019,Pearl River,PR,Phragmites,0.929936306
+7,2019,Pearl River,PR,Phragmites,0.992901508
+8,2019,Pearl River,PR,Transition,0.130434783
+9,2019,Pearl River,PR,Transition,0.348066298
+10,2019,Pearl River,PR,Transition,0.077176471
+11,2019,Pearl River,PR,Transition,0.647321429
+12,2019,Pearl River,PR,Transition,0.34375
+13,2019,Pearl River,PR,Transition,0.368888889
+14,2019,Pearl River,PR,Transition,0.520220588
+15,2019,Pearl River,PR,Native,0.072463768
+16,2019,Pearl River,PR,Native,0.550943396
+17,2019,Pearl River,PR,Native,0.438848921
+18,2019,Pearl River,PR,Native,0.689393939
+19,2019,Pearl River,PR,Native,0.514285714
+20,2019,Pearl River,PR,Native,0.129001883
+21,2019,Pearl River,PR,Native,0.777083333
+1,2020,Pearl River,PR,Phragmites,0.963541667
+2,2020,Pearl River,PR,Phragmites,0.973174367
+3,2020,Pearl River,PR,Phragmites,1
+4,2020,Pearl River,PR,Phragmites,0.91160221
+5,2020,Pearl River,PR,Phragmites,0.974562798
+6,2020,Pearl River,PR,Phragmites,0.928104575
+7,2020,Pearl River,PR,Phragmites,0.914814815
+8,2020,Pearl River,PR,Transition,0.66029724
+9,2020,Pearl River,PR,Transition,0.706976744
+10,2020,Pearl River,PR,Transition,0.882063882
+11,2020,Pearl River,PR,Transition,0.902943516
+12,2020,Pearl River,PR,Transition,0.628482972
+13,2020,Pearl River,PR,Transition,0.799743261
+14,2020,Pearl River,PR,Transition,0.631733595
+15,2020,Pearl River,PR,Native,0.860911271
+16,2020,Pearl River,PR,Native,0.75
+17,2020,Pearl River,PR,Native,0.764521193
+18,2020,Pearl River,PR,Native,0.282352941
+19,2020,Pearl River,PR,Native,0.461756374
+20,2020,Pearl River,PR,Native,0.754811119
+21,2020,Pearl River,PR,Native,0.890989989
+1,2021,Pearl River,PR,Phragmites,0.175925926
+2,2021,Pearl River,PR,Phragmites,0.814084507
+3,2021,Pearl River,PR,Phragmites,0.764028777
+4,2021,Pearl River,PR,Phragmites,0.455737705
+5,2021,Pearl River,PR,Phragmites,0.296774194
+6,2021,Pearl River,PR,Phragmites,0.258064516
+7,2021,Pearl River,PR,Phragmites,0.178707224
+8,2021,Pearl River,PR,Transition,0.167082294
+9,2021,Pearl River,PR,Transition,0.304812834
+10,2021,Pearl River,PR,Transition,0.479508197
+11,2021,Pearl River,PR,Transition,0.30212766
+12,2021,Pearl River,PR,Transition,0.560509554
+13,2021,Pearl River,PR,Transition,0.763016158
+14,2021,Pearl River,PR,Transition,0.128318584
+15,2021,Pearl River,PR,Native,0.454545455
+16,2021,Pearl River,PR,Native,0.484662577
+17,2021,Pearl River,PR,Native,0.836938436
+18,2021,Pearl River,PR,Native,0.732970027
+19,2021,Pearl River,PR,Native,0.6485623
+20,2021,Pearl River,PR,Native,0.736842105
+21,2021,Pearl River,PR,Native,0.580865604
+1,2022,Pearl River,PR,Phragmites,0.320930233
+2,2022,Pearl River,PR,Phragmites,0.191681736
+3,2022,Pearl River,PR,Phragmites,0.303157895
+4,2022,Pearl River,PR,Phragmites,0.697885196
+5,2022,Pearl River,PR,Phragmites,0.272479564
+6,2022,Pearl River,PR,Phragmites,0.443298969
+7,2022,Pearl River,PR,Phragmites,0.159322034
+8,2022,Pearl River,PR,Transition,0.537974684
+9,2022,Pearl River,PR,Transition,0.330210773
+10,2022,Pearl River,PR,Transition,0.420479303
+11,2022,Pearl River,PR,Transition,0.191489362
+12,2022,Pearl River,PR,Transition,0.04964539
+13,2022,Pearl River,PR,Transition,0.23566879
+14,2022,Pearl River,PR,Transition,0.13490364
+15,2022,Pearl River,PR,Native,0.46875
+16,2022,Pearl River,PR,Native,0.4
+17,2022,Pearl River,PR,Native,0.088888889
+18,2022,Pearl River,PR,Native,0.158878505
+19,2022,Pearl River,PR,Native,0.341463415
+20,2022,Pearl River,PR,Native,0.616926503
+21,2022,Pearl River,PR,Native,0.356136821
+107,2018,Bayou Sauvage,BP,Phragmites,0.515151515
+108,2018,Bayou Sauvage,BP,Phragmites,0.073170732
+109,2018,Bayou Sauvage,BP,Phragmites,0.966666667
+110,2018,Bayou Sauvage,BP,Phragmites,0.333333333
+111,2018,Bayou Sauvage,BP,Phragmites,0.111111111
+114,2018,Bayou Sauvage,BP,Transition,0.672131148
+115,2018,Bayou Sauvage,BP,Transition,0.644067797
+116,2018,Bayou Sauvage,BP,Transition,0.140495868
+117,2018,Bayou Sauvage,BP,Transition,0.44
+118,2018,Bayou Sauvage,BP,Transition,0.161290323
+119,2018,Bayou Sauvage,BP,Transition,0.578947368
+120,2018,Bayou Sauvage,BP,Transition,0.81294964
+121,2018,Bayou Sauvage,BP,Native,0.181141439
+122,2018,Bayou Sauvage,BP,Native,0.175257732
+123,2018,Bayou Sauvage,BP,Native,0.745015106
+124,2018,Bayou Sauvage,BP,Native,1
+125,2018,Bayou Sauvage,BP,Native,1
+126,2018,Bayou Sauvage,BP,Native,0.686520376
+127,2018,Bayou Sauvage,BP,Native,0.803030303
+107,2019,Bayou Sauvage,BP,Phragmites,0.166666667
+108,2019,Bayou Sauvage,BP,Phragmites,0.151515152
+109,2019,Bayou Sauvage,BP,Phragmites,0.5
+110,2019,Bayou Sauvage,BP,Phragmites,0.5
+111,2019,Bayou Sauvage,BP,Phragmites,0.333333333
+114,2019,Bayou Sauvage,BP,Transition,0.451612903
+115,2019,Bayou Sauvage,BP,Transition,0.333333333
+116,2019,Bayou Sauvage,BP,Transition,0.909407666
+117,2019,Bayou Sauvage,BP,Transition,0.245901639
+118,2019,Bayou Sauvage,BP,Transition,0.333333333
+119,2019,Bayou Sauvage,BP,Transition,0.548387097
+120,2019,Bayou Sauvage,BP,Transition,0.882352941
+121,2019,Bayou Sauvage,BP,Native,0.396160558
+122,2019,Bayou Sauvage,BP,Native,0.306990881
+123,2019,Bayou Sauvage,BP,Native,0.687901812
+124,2019,Bayou Sauvage,BP,Native,0.68115942
+125,2019,Bayou Sauvage,BP,Native,0.992874109
+126,2019,Bayou Sauvage,BP,Native,0.973470892
+127,2019,Bayou Sauvage,BP,Native,0.757928118
+107,2020,Bayou Sauvage,BP,Phragmites,0.75
+108,2020,Bayou Sauvage,BP,Phragmites,0.363636364
+109,2020,Bayou Sauvage,BP,Phragmites,0.454545455
+110,2020,Bayou Sauvage,BP,Phragmites,0.285714286
+111,2020,Bayou Sauvage,BP,Phragmites,1
+112,2020,Bayou Sauvage,BP,Phragmites,1
+113,2020,Bayou Sauvage,BP,Phragmites,1
+114,2020,Bayou Sauvage,BP,Transition,0.285714286
+115,2020,Bayou Sauvage,BP,Transition,0.555555556
+116,2020,Bayou Sauvage,BP,Transition,0.304347826
+117,2020,Bayou Sauvage,BP,Transition,0.642857143
+118,2020,Bayou Sauvage,BP,Transition,0.37704918
+119,2020,Bayou Sauvage,BP,Transition,0.230769231
+120,2020,Bayou Sauvage,BP,Transition,1
+121,2020,Bayou Sauvage,BP,Native,0.091340451
+122,2020,Bayou Sauvage,BP,Native,0.455525606
+123,2020,Bayou Sauvage,BP,Native,0.620689655
+124,2020,Bayou Sauvage,BP,Native,0.531914894
+125,2020,Bayou Sauvage,BP,Native,0.269168026
+126,2020,Bayou Sauvage,BP,Native,0.5
+127,2020,Bayou Sauvage,BP,Native,0.692307692
+107,2021,Bayou Sauvage,BP,Phragmites,0.965517241
+108,2021,Bayou Sauvage,BP,Phragmites,0.983963345
+109,2021,Bayou Sauvage,BP,Phragmites,1
+110,2021,Bayou Sauvage,BP,Phragmites,0.983606557
+111,2021,Bayou Sauvage,BP,Phragmites,0.714285714
+112,2021,Bayou Sauvage,BP,Phragmites,1
+113,2021,Bayou Sauvage,BP,Phragmites,1
+114,2021,Bayou Sauvage,BP,Transition,0.333333333
+115,2021,Bayou Sauvage,BP,Transition,0.333333333
+116,2021,Bayou Sauvage,BP,Transition,0.448275862
+117,2021,Bayou Sauvage,BP,Transition,0.473684211
+118,2021,Bayou Sauvage,BP,Transition,0.833333333
+119,2021,Bayou Sauvage,BP,Transition,0.677419355
+120,2021,Bayou Sauvage,BP,Transition,1
+121,2021,Bayou Sauvage,BP,Native,0.056074766
+122,2021,Bayou Sauvage,BP,Native,0.175946548
+123,2021,Bayou Sauvage,BP,Native,0.971332209
+124,2021,Bayou Sauvage,BP,Native,0.889273356
+125,2021,Bayou Sauvage,BP,Native,0.06581741
+126,2021,Bayou Sauvage,BP,Native,0.723320158
+127,2021,Bayou Sauvage,BP,Native,0.633802817
+107,2022,Bayou Sauvage,BP,Phragmites,1
+108,2022,Bayou Sauvage,BP,Phragmites,0.949283352
+109,2022,Bayou Sauvage,BP,Phragmites,0.968
+110,2022,Bayou Sauvage,BP,Phragmites,1
+111,2022,Bayou Sauvage,BP,Phragmites,1
+112,2022,Bayou Sauvage,BP,Phragmites,0.454545455
+113,2022,Bayou Sauvage,BP,Phragmites,0.46
+114,2022,Bayou Sauvage,BP,Transition,0.571428571
+115,2022,Bayou Sauvage,BP,Transition,0.5
+116,2022,Bayou Sauvage,BP,Transition,0.909090909
+117,2022,Bayou Sauvage,BP,Transition,0.217391304
+118,2022,Bayou Sauvage,BP,Transition,0.8
+119,2022,Bayou Sauvage,BP,Transition,0.875
+120,2022,Bayou Sauvage,BP,Transition,0.818181818
+121,2022,Bayou Sauvage,BP,Native,0.076571429
+122,2022,Bayou Sauvage,BP,Native,0.104166667
+123,2022,Bayou Sauvage,BP,Native,0.818181818
+124,2022,Bayou Sauvage,BP,Native,0.295918367
+125,2022,Bayou Sauvage,BP,Native,0.124378109
+126,2022,Bayou Sauvage,BP,Native,0.605194805
+127,2022,Bayou Sauvage,BP,Native,1
+44,2018,Big Branch,BB,Phragmites,0.036144578
+45,2018,Big Branch,BB,Phragmites,0.675675676
+46,2018,Big Branch,BB,Phragmites,0.992619926
+47,2018,Big Branch,BB,Phragmites,0.881818182
+48,2018,Big Branch,BB,Phragmites,0.428571429
+49,2018,Big Branch,BB,Phragmites,0.695652174
+50,2018,Big Branch,BB,Phragmites,0.925925926
+51,2018,Big Branch,BB,Transition,0.727463312
+52,2018,Big Branch,BB,Transition,0.253833049
+53,2018,Big Branch,BB,Transition,0.811799851
+54,2018,Big Branch,BB,Transition,0.632019116
+55,2018,Big Branch,BB,Transition,0.616
+56,2018,Big Branch,BB,Transition,0.63326226
+57,2018,Big Branch,BB,Transition,0.633187773
+58,2018,Big Branch,BB,Native,0.585683297
+59,2018,Big Branch,BB,Native,0.722308892
+60,2018,Big Branch,BB,Native,0.430948419
+61,2018,Big Branch,BB,Native,0.561815336
+62,2018,Big Branch,BB,Native,0.866564417
+63,2018,Big Branch,BB,Native,0.725856698
+64,2018,Big Branch,BB,Native,0.700197239
+44,2019,Big Branch,BB,Phragmites,0.58490566
+45,2019,Big Branch,BB,Phragmites,0.997439181
+46,2019,Big Branch,BB,Phragmites,0.022741242
+47,2019,Big Branch,BB,Phragmites,0.381443299
+48,2019,Big Branch,BB,Phragmites,0.669724771
+49,2019,Big Branch,BB,Phragmites,0.489655172
+50,2019,Big Branch,BB,Phragmites,0.967153285
+51,2019,Big Branch,BB,Transition,0.494912118
+52,2019,Big Branch,BB,Transition,0.443143813
+53,2019,Big Branch,BB,Transition,0.864779874
+54,2019,Big Branch,BB,Transition,0.736093144
+55,2019,Big Branch,BB,Transition,0.446153846
+56,2019,Big Branch,BB,Transition,0.711060948
+57,2019,Big Branch,BB,Transition,0.460674157
+58,2019,Big Branch,BB,Native,0.487283825
+59,2019,Big Branch,BB,Native,0.723472669
+60,2019,Big Branch,BB,Native,0.518518519
+61,2019,Big Branch,BB,Native,0.529590288
+62,2019,Big Branch,BB,Native,0.743406985
+63,2019,Big Branch,BB,Native,0.249448124
+64,2019,Big Branch,BB,Native,0.858064516
+44,2020,Big Branch,BB,Phragmites,0.45
+45,2020,Big Branch,BB,Phragmites,0.406193078
+46,2020,Big Branch,BB,Phragmites,0.799379524
+47,2020,Big Branch,BB,Phragmites,0.900497512
+48,2020,Big Branch,BB,Phragmites,0.908045977
+49,2020,Big Branch,BB,Phragmites,0.306748466
+50,2020,Big Branch,BB,Phragmites,0.981378026
+51,2020,Big Branch,BB,Transition,0.07008547
+52,2020,Big Branch,BB,Transition,0.061881188
+53,2020,Big Branch,BB,Transition,0.220338983
+54,2020,Big Branch,BB,Transition,0.658349328
+55,2020,Big Branch,BB,Transition,0.608695652
+56,2020,Big Branch,BB,Transition,0.57827476
+57,2020,Big Branch,BB,Transition,0.112299465
+58,2020,Big Branch,BB,Native,0.087452471
+59,2020,Big Branch,BB,Native,0.507853403
+60,2020,Big Branch,BB,Native,0.497716895
+61,2020,Big Branch,BB,Native,0.342915811
+62,2020,Big Branch,BB,Native,0.417085427
+63,2020,Big Branch,BB,Native,0.273504274
+64,2020,Big Branch,BB,Native,0.875912409
+44,2021,Big Branch,BB,Phragmites,0.970149254
+45,2021,Big Branch,BB,Phragmites,0.406733394
+46,2021,Big Branch,BB,Phragmites,0.916839917
+47,2021,Big Branch,BB,Phragmites,0.914191419
+48,2021,Big Branch,BB,Phragmites,0.769230769
+49,2021,Big Branch,BB,Phragmites,0.935064935
+50,2021,Big Branch,BB,Phragmites,0.780487805
+51,2021,Big Branch,BB,Transition,0.483704974
+52,2021,Big Branch,BB,Transition,0.197521301
+53,2021,Big Branch,BB,Transition,0.510703364
+54,2021,Big Branch,BB,Transition,0.352439969
+55,2021,Big Branch,BB,Transition,0.13740458
+56,2021,Big Branch,BB,Transition,0.420118343
+57,2021,Big Branch,BB,Transition,0.716840537
+58,2021,Big Branch,BB,Native,0.22406015
+59,2021,Big Branch,BB,Native,0.312252964
+60,2021,Big Branch,BB,Native,0.269649335
+61,2021,Big Branch,BB,Native,0.295673077
+62,2021,Big Branch,BB,Native,0.383792049
+63,2021,Big Branch,BB,Native,0.329479769
+64,2021,Big Branch,BB,Native,0.616013072
+44,2022,Big Branch,BB,Phragmites,0.269230769
+45,2022,Big Branch,BB,Phragmites,0.157071784
+46,2022,Big Branch,BB,Phragmites,0.062686567
+47,2022,Big Branch,BB,Phragmites,0.040816327
+48,2022,Big Branch,BB,Phragmites,0.869565217
+49,2022,Big Branch,BB,Phragmites,0.520833333
+50,2022,Big Branch,BB,Phragmites,0.799086758
+51,2022,Big Branch,BB,Transition,0.032825322
+52,2022,Big Branch,BB,Transition,0.028089888
+53,2022,Big Branch,BB,Transition,0.257246377
+54,2022,Big Branch,BB,Transition,0.367571533
+55,2022,Big Branch,BB,Transition,0.568627451
+56,2022,Big Branch,BB,Transition,0.079563183
+57,2022,Big Branch,BB,Transition,0.158928571
+58,2022,Big Branch,BB,Native,0.195219124
+59,2022,Big Branch,BB,Native,0.274
+60,2022,Big Branch,BB,Native,0.395908544
+61,2022,Big Branch,BB,Native,0.285208776
+62,2022,Big Branch,BB,Native,0.280209014
+63,2022,Big Branch,BB,Native,0.25980912
+64,2022,Big Branch,BB,Native,0.312
+86,2018,Barataria,BP,Phragmites,0.816993464
+87,2018,Barataria,BP,Phragmites,0.348837209
+88,2018,Barataria,BP,Phragmites,0.798882682
+89,2018,Barataria,BP,Phragmites,0.92732049
+90,2018,Barataria,BP,Phragmites,0.857627119
+91,2018,Barataria,BP,Phragmites,0.816908454
+92,2018,Barataria,BP,Phragmites,0.686084142
+93,2018,Barataria,BP,Transition,0.604938272
+94,2018,Barataria,BP,Transition,0.902111324
+95,2018,Barataria,BP,Transition,0.764542936
+96,2018,Barataria,BP,Transition,0.859496124
+97,2018,Barataria,BP,Transition,0.582608696
+98,2018,Barataria,BP,Transition,0.459854015
+99,2018,Barataria,BP,Transition,0.611814346
+100,2018,Barataria,BP,Native,0.729239358
+101,2018,Barataria,BP,Native,0.756711409
+102,2018,Barataria,BP,Native,0.733406473
+103,2018,Barataria,BP,Native,0.881466929
+104,2018,Barataria,BP,Native,0.904761905
+105,2018,Barataria,BP,Native,0.528560352
+106,2018,Barataria,BP,Native,0.487297921
+86,2019,Barataria,BP,Phragmites,0.74789916
+87,2019,Barataria,BP,Phragmites,0.450666667
+88,2019,Barataria,BP,Phragmites,0.572593801
+89,2019,Barataria,BP,Phragmites,0.505995204
+90,2019,Barataria,BP,Phragmites,0.185534591
+91,2019,Barataria,BP,Phragmites,0.705799151
+92,2019,Barataria,BP,Phragmites,0.113441373
+93,2019,Barataria,BP,Transition,0.479905437
+94,2019,Barataria,BP,Transition,0.76071964
+95,2019,Barataria,BP,Transition,0.318494966
+96,2019,Barataria,BP,Transition,0.484101749
+97,2019,Barataria,BP,Transition,0.564285714
+98,2019,Barataria,BP,Transition,0.31120332
+99,2019,Barataria,BP,Transition,0.085910653
+100,2019,Barataria,BP,Native,0.918622848
+101,2019,Barataria,BP,Native,0.257194789
+102,2019,Barataria,BP,Native,0.371732388
+103,2019,Barataria,BP,Native,0.602222222
+104,2019,Barataria,BP,Native,0.513157895
+105,2019,Barataria,BP,Native,0.670028011
+106,2019,Barataria,BP,Native,0.328956462
+86,2020,Barataria,BP,Phragmites,0.233333333
+87,2020,Barataria,BP,Phragmites,0.928315412
+88,2020,Barataria,BP,Phragmites,0.757961783
+89,2020,Barataria,BP,Phragmites,0.495422177
+90,2020,Barataria,BP,Phragmites,0.618025751
+91,2020,Barataria,BP,Phragmites,0.572115385
+92,2020,Barataria,BP,Phragmites,0.219132369
+93,2020,Barataria,BP,Transition,0.25106383
+94,2020,Barataria,BP,Transition,0.815384615
+95,2020,Barataria,BP,Transition,0.569739953
+96,2020,Barataria,BP,Transition,0.342741935
+97,2020,Barataria,BP,Transition,0.83655914
+98,2020,Barataria,BP,Transition,0.3375
+99,2020,Barataria,BP,Transition,0.405660377
+100,2020,Barataria,BP,Native,0.763593381
+101,2020,Barataria,BP,Native,0.195546951
+102,2020,Barataria,BP,Native,0.155952381
+103,2020,Barataria,BP,Native,0.300165837
+104,2020,Barataria,BP,Native,0.329509906
+105,2020,Barataria,BP,Native,0.552311436
+106,2020,Barataria,BP,Native,0.168539326
+86,2021,Barataria,BP,Phragmites,0.780487805
+87,2021,Barataria,BP,Phragmites,0.848837209
+88,2021,Barataria,BP,Phragmites,0.988938053
+89,2021,Barataria,BP,Phragmites,0.341463415
+90,2021,Barataria,BP,Phragmites,0.538461538
+91,2021,Barataria,BP,Phragmites,0.667334669
+92,2021,Barataria,BP,Phragmites,0.609810479
+93,2021,Barataria,BP,Transition,0.356890459
+94,2021,Barataria,BP,Transition,0.317073171
+95,2021,Barataria,BP,Transition,0.401408451
+96,2021,Barataria,BP,Transition,0.633333333
+97,2021,Barataria,BP,Transition,0.462365591
+98,2021,Barataria,BP,Transition,0.647840532
+99,2021,Barataria,BP,Transition,0.586206897
+100,2021,Barataria,BP,Native,0.586065574
+101,2021,Barataria,BP,Native,0.796791444
+102,2021,Barataria,BP,Native,0.863723608
+103,2021,Barataria,BP,Native,0.835728953
+104,2021,Barataria,BP,Native,0.632369942
+105,2021,Barataria,BP,Native,0.214876033
+106,2021,Barataria,BP,Native,0.663697105
+86,2022,Barataria,BP,Phragmites,0.420454545
+87,2022,Barataria,BP,Phragmites,0.050314465
+88,2022,Barataria,BP,Phragmites,0.74789916
+89,2022,Barataria,BP,Phragmites,0.346101231
+90,2022,Barataria,BP,Phragmites,0.137645108
+91,2022,Barataria,BP,Phragmites,0.427065026
+92,2022,Barataria,BP,Phragmites,0.620670698
+93,2022,Barataria,BP,Transition,0.375394322
+94,2022,Barataria,BP,Transition,0.554140127
+95,2022,Barataria,BP,Transition,0.230088496
+96,2022,Barataria,BP,Transition,0.300546448
+97,2022,Barataria,BP,Transition,0.370629371
+98,2022,Barataria,BP,Transition,0.638968481
+99,2022,Barataria,BP,Transition,0.391304348
+100,2022,Barataria,BP,Native,0.128630705
+101,2022,Barataria,BP,Native,0.692307692
+102,2022,Barataria,BP,Native,0.738656987
+103,2022,Barataria,BP,Native,0.136842105
+104,2022,Barataria,BP,Native,0.5951417
+105,2022,Barataria,BP,Native,0.52238806
+106,2022,Barataria,BP,Native,0.083333333
