@@ -67,7 +67,7 @@ cor2 <- ggplot(data=cv.sem,aes(x=pH.mean,y=pH.Variability,color=Site))+
 
 ##Mean------
 means <- gls(salt.mean~pH.mean,
-            data=cv.sem)
+             data=cv.sem)
 summary(means) #not correlated
 
 cor3<- ggplot(data=cv.sem,aes(x=salt.mean,y=pH.mean,color=Site))+
@@ -86,7 +86,7 @@ cor3<- ggplot(data=cv.sem,aes(x=salt.mean,y=pH.mean,color=Site))+
 
 ## Vars-------
 vars <- gls(salt.Variability~pH.Variability,
-          data=cv.sem)
+            data=cv.sem)
 summary(vars) #weakly correlated
 
 cor4 <- ggplot(data=cv.sem,aes(x=salt.Variability,y=pH.Variability,color=Site))+
@@ -157,7 +157,7 @@ otu.fun.rare
 otutable.fun.rare
 fun.rare.meta
 
-#dbRDA----
+#######dbRDA
 set.seed(10)
 dbrda.fun <- adonis2(otutable.fun.rare~Year,
                      strata=fun.rare.meta$Site,
@@ -170,13 +170,13 @@ cap.fun <- capscale(otutable.fun.rare~Year+Condition(Site),
                     distance="bray",
                     data=fun.rare.meta)
 
-##Dispersion----
+###Dispersion----
 set.seed(10)
 disp.fun <- vegdist(otutable.fun.rare,
                     method="bray") #make a distance matrix of data
 anova(betadisper(disp.fun,fun.rare.meta$Year)) #sig
 
-##Plot----
+###Plot----
 ## Extract scores
 scores.fun <- scores(cap.fun,display='site')
 # Clean up scores
@@ -202,7 +202,7 @@ otutable.bac.rare
 bac.rare.meta
 bac.rare.meta$Year <- as.factor(bac.rare.meta$Year)
 
-#dbRDA----
+###dbRDA----
 set.seed(10)
 dbrda.bac <- adonis2(otutable.bac.rare~Year,
                      strata=bac.rare.meta$Site,
@@ -218,7 +218,7 @@ cap.bac2 <- capscale(otutable.bac.rare~Site,
                      distance="bray",
                      data=bac.rare.meta)
 
-##Dispersion----
+###Dispersion----
 set.seed(10)
 disp.bac <- vegdist(otutable.bac.rare,
                     method="bray")
@@ -227,7 +227,7 @@ anova(betadisper(disp.bac,bac.rare.meta$Year))
 anova(betadisper(disp.bac,bac.rare.meta$Site))
 anova(betadisper(disp.bac,bac.rare.meta$Site_Year)) 
 
-##Plot----
+###Plot----
 ## Extract scores
 scores.bac <- scores(cap.bac,display='site')
 # Clean up scores
@@ -245,8 +245,8 @@ db.bac.plot <- gg.all.bac+
   ylab("CAP2 (1.12%)")+
   theme(legend.position="none")
 
-#Plant-----
-plant.otu <- read.csv("data/CV/veg/plantotu.csv")
+##Plant-----
+plant.otu <- read.csv("plantotu.csv")
 colnames(plant.otu)[4] <- "Sample"
 plant.otu$Sample_Year <- paste(plant.otu$Sample,plant.otu$Year,sep="_")
 rownames(plant.otu) <- plant.otu$Sample_Year
@@ -261,7 +261,7 @@ dbrda.plant <- adonis2(plantotu ~ Year,
                        data = plant_meta)
 dbrda.plant
 
-##Dispersion-----
+###Dispersion-----
 set.seed(10)
 disp.plant <- vegdist(plantotu,
                       method="bray") #make a distance matrix of data
@@ -270,7 +270,7 @@ anova(betadisper(disp.plant,plant_meta$Year))
 anova(betadisper(disp.plant,plant_meta$Site))
 anova(betadisper(disp.plant,plant_meta$Site_Year)) 
 
-##Plot----
+###Plot----
 ## Extract scores
 scores.plant <- scores(cap.plant,display='site')
 # Clean up scores
