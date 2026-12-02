@@ -152,10 +152,6 @@ stargazer(final.model$pe,type="text",
 #dbrdas-----
 ## Fungi----
 #rarefied
-its6.rarified.otu
-otu.fun.rare
-otutable.fun.rare
-fun.rare.meta
 
 #######dbRDA
 set.seed(10)
