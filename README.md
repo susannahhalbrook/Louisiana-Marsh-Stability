@@ -46,4 +46,3 @@ Supplement:
 This script provides the code of all analysis and figures in the supplement. For the correlations, the code is based on the data frame “full.cv”, which was produced in the Data Prep-CV scrip.
 The full and final SEM models uses two data frames that were produced in the Final SEM script as part of the SEM analysis: h.sem and h5.sem.
 The PERMANOVAs and ordinations of the biotic communities are based on ASV tables and meta data files. with the following file names: otu.fun.rare.RDS, fun.rare.meta, otutable.bac.rare.RDS, bac.rare.meta, plantotu.csv, and plant_meta
-<img width="468" height="662" alt="image" src="https://github.com/user-attachments/assets/070c85ac-ae31-4a0f-9377-91e065161101" />
