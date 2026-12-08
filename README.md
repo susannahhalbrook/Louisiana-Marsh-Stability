@@ -13,7 +13,7 @@ The base file for the meta data and abioitic variables is called â€œmeta.df.csvâ
 5. Salinity classification of the site
 6. Plant transect that the plot is part of
 7. Soil pore water pH values at the plot-level
-8. Soil pore water salinity values at the plot-level
+8. Soil pore water salinity values at the plot-level (ppt)
 9. Full site name
 10. Site x year
 
