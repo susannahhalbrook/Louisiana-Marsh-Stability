@@ -5,7 +5,7 @@ Three coastal marshes were surveyed in the fall (Sep-Oct) of 2017-2022. At each 
 
 Data Prep-CV: 
 This R script calculates and prepares the variables necessary for the SEM model downstream. 
-The base file for the meta data and abioitic variables is called “meta.df.csv”. It includes the following information (by column):
+The base file for the meta data and abiotic variables is called “meta.df.csv”. It includes the following information (by column):
 1. Sample number
 2. Year of collection
 3. Sample x year
